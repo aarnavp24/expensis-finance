@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>expensis.live</title>
+<meta name="description" content="Self-hosted personal finance. Every account in one local ledger, shared bills split to the cent, and an assistant running on a model you pick. No server holds your bank tokens.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='3.8'%3E%3Cpath d='M1.9 2.2h16.2' stroke='%23CBF03C'/%3E%3Cpath d='M1.9 8h10.2' stroke='%23F2F3EC' opacity='.85'/%3E%3Cpath d='M1.9 13.8h5.4' stroke='%23F2F3EC' opacity='.42'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="expensis.live">
+<meta property="og:description" content="Self-hosted personal finance. Every account in one local ledger, shared bills split to the cent, and an assistant running on a model you pick. No server holds your bank tokens.">
+<meta property="og:site_name" content="expensis.live">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="expensis.live">
+<meta name="twitter:description" content="Self-hosted personal finance. Every account in one local ledger, shared bills split to the cent, and an assistant running on a model you pick. No server holds your bank tokens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* base reset — the standalone page supplies what the artifact host used to */
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img,svg{max-width:100%}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Layout: full-bleed wide frame, hairline rules instead of cards, square edges, mono micro-type */
+:root{
+  --bg:#0A0B08; --surface:#111309; --sunk:#0E1007; --deep:#000;
+  --ink:#F2F3EC; --muted:#8E948A; --faint:#5E6358; --rule:#23261E; --rule2:#1A1D16;
+  --brand:#CBF03C; --on-brand:#101309;
+  --pos:#4ED18F;
+  --ui:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;
+  line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+
+.pad{padding-left:max(22px,env(safe-area-inset-left,0px));
+     padding-right:max(22px,env(safe-area-inset-right,0px))}
+.frame{max-width:1340px;margin:0 auto;width:100%}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.15em;font-size:10.5px;font-weight:500}
+
+/* ───── announce ───── */
+.announce{background:var(--deep);border-bottom:1px solid var(--rule2)}
+.announce .frame{display:flex;align-items:center;justify-content:center;gap:12px;
+  padding-block:9px;flex-wrap:wrap;text-align:center}
+.announce .mono{color:var(--muted)}
+.announce .dot{width:6px;height:6px;background:var(--brand);display:block;flex:none}
+.announce a{color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.announce a:hover{color:var(--brand)}
+
+/* ───── nav ───── */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;
+  background:rgba(10,11,8,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule2)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  z-index:41;background:var(--deep)}
+nav .frame{display:flex;align-items:center;gap:30px;padding-block:17px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:none}
+.mark{width:22px;height:17.6px;display:block;flex:none;color:var(--ink)}
+.brand b{font-size:16.5px;font-weight:700;letter-spacing:-.045em}
+.brand small{font-size:11.5px;color:var(--faint);font-weight:500;letter-spacing:-.01em}
+.navlinks{display:flex;gap:26px;margin-left:auto}
+.navlinks a{color:var(--muted)}
+.navlinks a:hover{color:var(--ink)}
+.ghost{border:1px solid var(--rule);padding:9px 15px;display:inline-flex;align-items:center;
+  gap:8px;color:var(--ink)}
+.ghost:hover{border-color:var(--brand);color:var(--brand)}
+.ghost svg{width:14px;height:14px;display:block}
+@media (max-width:880px){.navlinks{display:none}}
+
+/* ───── hero ───── */
+.hero{position:relative;border-bottom:1px solid var(--rule2);overflow:hidden}
+.tiles{border:1px solid var(--rule);background:var(--surface);min-width:0}
+.tile{padding:17px 20px;border-bottom:1px solid var(--rule)}
+.tile:last-child{border-bottom:0}
+.tile .mono{color:var(--faint);display:block;margin-bottom:6px}
+.tile .v{font-size:21px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.tile .v.pos{color:var(--pos)}
+.tile .s{font-size:12px;color:var(--muted);margin-top:5px}
+.hero .frame{padding-block:clamp(56px,10vw,118px) clamp(48px,7vw,84px);
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+  gap:clamp(36px,6vw,78px);align-items:center}
+.herocopy{min-width:0}
+@media (max-width:1040px){
+  .hero .frame{grid-template-columns:minmax(0,1fr);gap:40px}
+  .tiles{max-width:420px}
+}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--muted);margin-bottom:clamp(22px,3.5vw,34px)}
+.eyebrow i{width:6px;height:6px;background:var(--brand);display:block;flex:none}
+h1{font-size:clamp(2.9rem,9.2vw,7.1rem);font-weight:600;letter-spacing:-.055em;
+  line-height:.93;max-width:14ch}
+h1 em{font-style:normal;background:var(--brand);color:var(--on-brand);
+  padding:0 .11em .05em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lede{font-size:clamp(1rem,1.6vw,1.22rem);color:var(--muted);max-width:46ch;
+  margin-top:clamp(22px,3vw,32px);line-height:1.5}
+
+.actions{display:flex;margin-top:clamp(30px,4.5vw,46px);flex-wrap:wrap;gap:0;max-width:560px}
+.actions .fill{flex:1 1 230px;border:1px solid var(--rule);border-right:0;padding:0 18px;
+  display:flex;align-items:center;font-size:14.5px;color:var(--faint);min-width:0;min-height:54px}
+.actions .fill input{border:0;background:none;outline:0;font:inherit;color:var(--ink);width:100%;min-width:0}
+.actions .fill input::placeholder{color:var(--faint)}
+.go{background:var(--brand);color:var(--on-brand);padding:0 26px;min-height:54px;
+  display:inline-flex;align-items:center;gap:11px;font-size:13.5px;font-weight:700;
+  letter-spacing:.02em;flex:none}
+.go:hover{filter:brightness(1.08)}
+.go svg{width:13px;height:13px;display:block}
+.sub-actions{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap;color:var(--faint)}
+.sub-actions a{color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:2px}
+.sub-actions a:hover{color:var(--brand);border-color:var(--brand)}
+
+/* ───── strip ───── */
+.strip{border-bottom:1px solid var(--rule2);background:var(--sunk)}
+.strip .frame{display:flex;align-items:center;gap:clamp(18px,3vw,40px);
+  padding-block:18px;flex-wrap:wrap}
+.strip .lab{color:var(--faint);flex:none}
+.strip .names{display:flex;gap:clamp(16px,2.6vw,34px);flex-wrap:wrap;color:var(--muted)}
+
+/* ───── sections ───── */
+section.band{border-bottom:1px solid var(--rule2)}
+.sechead{padding-block:clamp(48px,7vw,86px) clamp(26px,3.5vw,40px);max-width:62ch}
+.sechead .mono{color:var(--brand);display:block;margin-bottom:16px}
+h2{font-size:clamp(1.8rem,4.4vw,3rem);font-weight:600;letter-spacing:-.045em;line-height:1.02}
+.sechead p{color:var(--muted);margin-top:16px;max-width:50ch;font-size:15.5px}
+
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--rule);margin-bottom:clamp(48px,7vw,86px)}
+.col{padding:30px 28px 34px;border-right:1px solid var(--rule);min-width:0}
+.col:last-child{border-right:0}
+.col .ic{width:24px;height:24px;color:var(--brand);display:block;margin-bottom:20px}
+.col h3{font-size:17px;font-weight:600;letter-spacing:-.025em;margin-bottom:9px}
+.col p{color:var(--muted);font-size:14px;line-height:1.6}
+@media (max-width:860px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .col{border-right:0;border-bottom:1px solid var(--rule);padding:24px 0 28px}
+  .col:last-child{border-bottom:0}
+}
+
+.chips{display:flex;gap:0;flex-wrap:wrap;border-top:1px solid var(--rule);
+  border-left:1px solid var(--rule);margin-bottom:clamp(48px,7vw,86px)}
+.chip{display:flex;align-items:center;gap:10px;padding:15px 20px;
+  border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  font-size:13.5px;font-weight:600;flex:1 1 200px;min-width:0}
+.chip i{width:7px;height:7px;display:block;flex:none}
+.chip u{text-decoration:none;font-weight:400;color:var(--faint);font-size:12px;margin-left:auto;
+  font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:9.5px}
+
+/* diagram */
+.figwrap{padding-bottom:clamp(48px,7vw,86px)}
+.scroll{overflow-x:auto;border:1px solid var(--rule);background:var(--sunk);padding:22px}
+.scroll svg{display:block;max-width:100%;height:auto;min-width:580px;color:var(--ink)}
+figcaption{margin-top:16px;font-size:13.5px;color:var(--muted);max-width:60ch}
+
+/* never */
+ul.neg{list-style:none;margin:0 0 clamp(48px,7vw,86px);padding:0;border-top:1px solid var(--rule)}
+ul.neg li{padding:19px 0;border-bottom:1px solid var(--rule);display:grid;
+  grid-template-columns:40px minmax(0,1fr);gap:4px 16px;align-items:baseline}
+ul.neg li s{text-decoration:none;color:var(--brand);font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+ul.neg li b{font-size:16.5px;font-weight:600;letter-spacing:-.025em}
+ul.neg li span{grid-column:2;color:var(--muted);font-size:14px}
+
+/* close */
+.close{padding-block:clamp(60px,10vw,120px)}
+
+
+.close h2{font-size:clamp(2.1rem,6vw,4.2rem);letter-spacing:-.05em;line-height:.98;max-width:15ch}
+.close p{color:var(--muted);margin-top:18px;max-width:44ch;font-size:16px}
+
+footer{border-top:1px solid var(--rule2);background:var(--deep)}
+footer .frame{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:30px;
+  padding-block:44px 38px}
+footer h4{margin:0 0 14px;color:var(--faint)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+footer ul a{color:var(--muted);font-size:13.5px}
+footer ul a:hover{color:var(--brand)}
+footer .about p{color:var(--faint);font-size:13px;margin-top:12px;max-width:34ch}
+.legal{border-top:1px solid var(--rule2)}
+.legal .frame{display:flex;gap:16px;flex-wrap:wrap;padding-block:16px;color:var(--faint)}
+.legal .sp{margin-left:auto}
+@media (max-width:760px){footer .frame{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="announce">
+  <div class="frame pad">
+    <span class="dot"></span>
+    <span class="mono">New</span>
+    <span class="mono" style="color:var(--ink)">Local models via Ollama &mdash; the assistant now runs fully offline</span>
+    <a href="#models" class="mono">Read the notes &rarr;</a>
+  </div>
+</div>
+
+<nav>
+  <div class="frame pad">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 20 16" fill="none" stroke-linecap="round" aria-label="expensis.live">
+        <path d="M1.9 2.2h16.2" stroke="var(--brand)" stroke-width="3.8"/>
+        <path d="M1.9 8h10.2" stroke="currentColor" stroke-width="3.8" opacity=".85"/>
+        <path d="M1.9 13.8h5.4" stroke="currentColor" stroke-width="3.8" opacity=".42"/>
+      </svg>
+      <span><b>expensis</b><small>.live</small></span>
+    </a>
+    <div class="navlinks mono">
+      <a href="#how">Product</a>
+      <a href="#models">Models</a>
+      <a href="#arch">Security</a>
+      <a href="#docs">Docs</a>
+    </div>
+    <a class="ghost mono" href="#repo">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .4a7.6 7.6 0 0 0-2.4 14.8c.38.07.52-.16.52-.36v-1.3c-2.12.46-2.56-1-2.56-1-.35-.88-.85-1.12-.85-1.12-.7-.47.05-.46.05-.46.77.05 1.17.79 1.17.79.68 1.17 1.79.83 2.23.64.07-.5.27-.83.49-1.02-1.69-.19-3.47-.85-3.47-3.76 0-.83.3-1.5.78-2.03-.08-.2-.34-.97.07-2.02 0 0 .64-.2 2.1.78a7.3 7.3 0 0 1 3.82 0c1.46-.98 2.1-.78 2.1-.78.41 1.05.15 1.82.07 2.02.49.53.78 1.2.78 2.03 0 2.92-1.78 3.56-3.48 3.75.27.24.52.71.52 1.43v2.12c0 .2.14.44.52.36A7.6 7.6 0 0 0 8 .4"/></svg>
+      Repo
+    </a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="frame pad">
+   <div class="herocopy">
+    <p class="eyebrow mono"><i></i> Self-hosted personal finance</p>
+    <h1>Your money stays <em>home</em>.</h1>
+    <p class="lede">Every account in one local ledger. Shared bills split to the cent. An assistant running on a model you pick. No server of ours holds your bank tokens &mdash; there is no server of ours.</p>
+
+    <form class="actions" id="dl">
+      <label class="fill"><input type="email" placeholder="Email for updates" aria-label="Email for updates"></label>
+      <button class="go" type="submit">Keep me posted
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </button>
+    </form>
+    <div class="sub-actions mono">
+      <a href="#dl">Download for macOS</a>
+      <a href="#repo">Clone the repo</a>
+      <a href="#docs">Read the docs</a>
+      <span>MIT &middot; 14 MB</span>
+    </div>
+   </div>
+
+   <div class="tiles">
+     <div class="tile">
+       <span class="mono">Owed to you</span>
+       <div class="v pos">$338.80</div>
+       <div class="s">6 people &middot; 12 transactions not split</div>
+     </div>
+     <div class="tile">
+       <span class="mono">Assistant &middot; local</span>
+       <div class="s" style="margin-top:0;color:var(--ink);font-size:14px;line-height:1.5">
+         &ldquo;Taran owes the most &mdash; $44.96 across four shared items.&rdquo;</div>
+       <div class="s" style="color:var(--pos)">0 bytes left this machine</div>
+     </div>
+     <div class="tile">
+       <span class="mono">ledger.sqlite</span>
+       <div class="v">4.2 MB</div>
+       <div class="s">17 months &middot; 7 accounts &middot; on this disk only</div>
+     </div>
+   </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="frame pad">
+    <span class="lab mono">Connects to</span>
+    <div class="names mono">
+      <span>Amex</span><span>Chase</span><span>Bank of America</span>
+      <span>Capital One</span><span>Discover</span><span>Robinhood</span>
+      <span style="color:var(--faint)">+ 11,000 via Plaid</span>
+    </div>
+  </div>
+</div>
+
+<section class="band" id="how">
+  <div class="frame pad">
+    <div class="sechead">
+      <span class="mono">The difference</span>
+      <h2>Most finance apps are a website in front of your bank credentials.</h2>
+      <p>This one isn&rsquo;t a website. There is no account to create, no database of linked institutions, and nothing of yours on anyone else&rsquo;s disk.</p>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.8v5.4c0 4.6 3.1 8.5 7.5 10.3 4.4-1.8 7.5-5.7 7.5-10.3V5.8z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
+        <h3>Nothing to breach</h3>
+        <p>Your Plaid token lives in the macOS Keychain on your laptop. No cloud database of linked accounts means nothing for anyone to steal at scale.</p>
+      </div>
+      <div class="col">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.8" rx="7.5" ry="3.3"/><path d="M4.5 5.8v12.4c0 1.8 3.4 3.3 7.5 3.3s7.5-1.5 7.5-3.3V5.8"/><path d="M4.5 12c0 1.8 3.4 3.3 7.5 3.3s7.5-1.5 7.5-3.3"/></svg>
+        <h3>One file you own</h3>
+        <p>Everything is a single SQLite file. Back it up, inspect it, move it, delete it. No export button needed &mdash; it was always yours.</p>
+      </div>
+      <div class="col">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8.5 8.5h7v7h-7z"/><path d="M8.5 1.8v1.7M15.5 1.8v1.7M8.5 20.5v1.7M15.5 20.5v1.7M1.8 8.5h1.7M1.8 15.5h1.7M20.5 8.5h1.7M20.5 15.5h1.7"/></svg>
+        <h3>Bring your own model</h3>
+        <p>The assistant reads your ledger and answers in plain language. Point it at a local model and your transactions never leave the machine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="models">
+  <div class="frame pad">
+    <div class="sechead">
+      <span class="mono">Models</span>
+      <h2>Pick the brain. Or don&rsquo;t use one.</h2>
+      <p>The assistant is off until you choose. Everything else in the app works without it.</p>
+    </div>
+    <div class="chips">
+      <span class="chip"><i style="background:var(--pos)"></i>Ollama, local<u>Offline</u></span>
+      <span class="chip"><i style="background:var(--brand)"></i>Claude<u>API key</u></span>
+      <span class="chip"><i style="background:var(--brand)"></i>OpenAI<u>API key</u></span>
+      <span class="chip"><i style="background:var(--faint)"></i>No model<u>Default</u></span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="arch">
+  <div class="frame pad">
+    <div class="sechead">
+      <span class="mono">Architecture</span>
+      <h2>Where the data actually sits.</h2>
+      <p>Two lines cross the boundary. Both are optional, both are started by you, and running the model locally removes one of them entirely.</p>
+    </div>
+    <figure class="figwrap">
+      <div class="scroll">
+        <svg viewBox="0 0 860 250" role="img" aria-label="Bank connections and a local SQLite database live inside the user's machine; only outbound calls to Plaid and an optional model provider cross the boundary.">
+          <defs>
+            <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <rect x="6" y="28" width="470" height="200" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <text x="6" y="19" font-size="10.5" font-weight="500" fill="var(--brand)" font-family="IBM Plex Mono,monospace" letter-spacing="1.5">YOUR MACHINE</text>
+
+          <rect x="30" y="58" width="180" height="58" fill="var(--brand)"/>
+          <text x="120" y="82" font-size="13" font-weight="700" text-anchor="middle" fill="var(--on-brand)" font-family="Instrument Sans,sans-serif">expensis</text>
+          <text x="120" y="100" font-size="10.5" text-anchor="middle" fill="var(--on-brand)" opacity=".7" font-family="IBM Plex Mono,monospace">TAURI APP</text>
+
+          <rect x="30" y="144" width="180" height="58" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <text x="120" y="168" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor" font-family="Instrument Sans,sans-serif">ledger.sqlite</text>
+          <text x="120" y="186" font-size="10.5" text-anchor="middle" fill="currentColor" opacity=".55" font-family="IBM Plex Mono,monospace">ONE FILE, YOURS</text>
+
+          <rect x="268" y="58" width="180" height="58" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <text x="358" y="82" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor" font-family="Instrument Sans,sans-serif">Keychain</text>
+          <text x="358" y="100" font-size="10.5" text-anchor="middle" fill="currentColor" opacity=".55" font-family="IBM Plex Mono,monospace">ACCESS TOKENS</text>
+
+          <rect x="268" y="144" width="180" height="58" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4"/>
+          <text x="358" y="168" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor" font-family="Instrument Sans,sans-serif">Local model</text>
+          <text x="358" y="186" font-size="10.5" text-anchor="middle" fill="currentColor" opacity=".55" font-family="IBM Plex Mono,monospace">OPTIONAL</text>
+
+          <line x1="120" y1="116" x2="120" y2="138" stroke="currentColor" stroke-width="1.3" marker-end="url(#a)"/>
+          <line x1="210" y1="87" x2="262" y2="87" stroke="currentColor" stroke-width="1.3" marker-end="url(#a)"/>
+          <path d="M210 173h52" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"/>
+
+          <line x1="476" y1="34" x2="476" y2="222" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" opacity=".4"/>
+          <text x="612" y="19" font-size="10.5" font-weight="500" fill="currentColor" opacity=".5" font-family="IBM Plex Mono,monospace" letter-spacing="1.5">OUTSIDE</text>
+
+          <rect x="612" y="58" width="180" height="58" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".5"/>
+          <text x="702" y="82" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor" opacity=".8" font-family="Instrument Sans,sans-serif">Your banks</text>
+          <text x="702" y="100" font-size="10.5" text-anchor="middle" fill="currentColor" opacity=".45" font-family="IBM Plex Mono,monospace">VIA PLAID</text>
+
+          <rect x="612" y="144" width="180" height="58" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity=".5"/>
+          <text x="702" y="168" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor" opacity=".8" font-family="Instrument Sans,sans-serif">Hosted model</text>
+          <text x="702" y="186" font-size="10.5" text-anchor="middle" fill="currentColor" opacity=".45" font-family="IBM Plex Mono,monospace">IF YOU WANT IT</text>
+
+          <path d="M448 87h158" stroke="currentColor" stroke-width="1.3" marker-end="url(#a)"/>
+          <text x="527" y="79" font-size="10" text-anchor="middle" fill="currentColor" opacity=".55" font-family="IBM Plex Mono,monospace">READ-ONLY PULL</text>
+          <path d="M448 173h158" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity=".55" marker-end="url(#a)"/>
+          <text x="527" y="165" font-size="10" text-anchor="middle" fill="currentColor" opacity=".5" font-family="IBM Plex Mono,monospace">ONLY IF ENABLED</text>
+
+          <text x="6" y="245" font-size="10.5" fill="currentColor" opacity=".45" font-family="IBM Plex Mono,monospace">NO ACCOUNT &middot; NO SYNC SERVER &middot; NO COPY OF YOUR LEDGER ANYWHERE BUT HERE</text>
+        </svg>
+      </div>
+      <figcaption>Run the model locally and the right half of this picture disappears.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="frame pad">
+    <div class="sechead">
+      <span class="mono">Constraints</span>
+      <h2>What it never does.</h2>
+    </div>
+    <ul class="neg">
+      <li><s>01</s><b>Ask you to make an account.</b><span>There is nowhere to sign in, because there is nothing to sign in to.</span></li>
+      <li><s>02</s><b>Hold your bank credentials on a server.</b><span>Tokens stay in your Keychain. A breach of us would expose nothing &mdash; there is no us to breach.</span></li>
+      <li><s>03</s><b>Send your transactions anywhere by default.</b><span>The assistant is off until you pick a model. Pick a local one and nothing leaves at all.</span></li>
+      <li><s>04</s><b>Charge a subscription.</b><span>Plaid&rsquo;s free tier covers ten linked institutions. Most people never pass it.</span></li>
+      <li><s>05</s><b>Lock up your data.</b><span>It&rsquo;s SQLite. Open it with anything. Leave whenever.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="close">
+  <div class="frame pad">
+    <span class="mono" style="color:var(--brand);display:block;margin-bottom:18px">Get started</span>
+    <h2>Ten minutes to your own ledger.</h2>
+    <p>Download, link your accounts, point the assistant at a model you trust. Then never think about it again. Drop your email and we&rsquo;ll tell you when builds ship.</p>
+    <div class="actions" style="margin-top:34px">
+      <label class="fill"><input type="email" placeholder="Email for updates" aria-label="Email for updates"></label>
+      <button class="go" type="button">Keep me posted
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="frame pad">
+    <div class="about">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 20 16" fill="none" stroke-linecap="round" aria-hidden="true">
+          <path d="M1.9 2.2h16.2" stroke="var(--brand)" stroke-width="3.8"/>
+          <path d="M1.9 8h10.2" stroke="currentColor" stroke-width="3.8" opacity=".85"/>
+          <path d="M1.9 13.8h5.4" stroke="currentColor" stroke-width="3.8" opacity=".42"/>
+        </svg>
+        <span><b>expensis</b><small>.live</small></span>
+      </div>
+      <p>Local-first personal finance. Built for one person at a time.</p>
+    </div>
+    <div>
+      <h4 class="mono">Product</h4>
+      <ul><li><a href="#how">Overview</a></li><li><a href="#models">Models</a></li><li><a href="#arch">Security</a></li><li><a href="#dl">Download</a></li></ul>
+    </div>
+    <div>
+      <h4 class="mono">Developers</h4>
+      <ul><li><a href="#repo">Repository</a></li><li><a href="#docs">Documentation</a></li><li><a href="#docs">Changelog</a></li><li><a href="#docs">Self-host guide</a></li></ul>
+    </div>
+    <div>
+      <h4 class="mono">More</h4>
+      <ul><li><a href="#docs">Privacy</a></li><li><a href="#docs">License</a></li><li><a href="#repo">Issues</a></li></ul>
+    </div>
+  </div>
+  <div class="legal">
+    <div class="frame pad">
+      <span class="mono">&copy; 2026 expensis.live</span>
+      <span class="mono sp">MIT licensed</span>
+      <span class="mono">No trackers on this page</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll("form").forEach(function(f){
+  f.addEventListener("submit",function(e){e.preventDefault()});
+});
+</script>
+
+</body>
+</html>
