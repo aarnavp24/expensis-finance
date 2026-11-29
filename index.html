@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="Own your finances. One local ledger on your Mac, shared bills split to the cent, an assistant on a model you pick. No server holds your bank tokens.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap">
 <!-- Interaction layer. A same-origin file, not inline: vercel.json's CSP is
      script-src 'self', which refuses inline <script>. The page is complete without it. -->
 <script src="/main.js" defer></script>
@@ -39,6 +39,7 @@ img,svg{max-width:100%}
   --pos:#4ED18F;
   --ui:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --text:"Space Grotesk","Instrument Sans","Helvetica Neue",Arial,sans-serif;
   --navh:71px; --chrome:106px;
   /* Motion: hover is fast and crisp, wipes are symmetric, entrances are long and soft. */
   --snap:cubic-bezier(.2,.7,.2,1);
@@ -56,6 +57,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
 h1,h2,h3{margin:0;text-wrap:balance}
 p{margin:0}
+/* Three voices: Instrument Sans for headlines and controls, Plex Mono for data
+   and labels, Space Grotesk for prose. */
+.lede,.sechead p,.col p,ul.neg li span,.close p,figcaption p:not(.mono),footer .about p{
+  font-family:var(--text);font-weight:400;letter-spacing:-.011em;text-wrap:pretty}
 ::selection{background:var(--brand);color:var(--on-brand)}
 h1 em::selection{background:var(--on-brand);color:var(--brand)}
 
@@ -129,7 +134,7 @@ h1 em{font-style:normal;background:var(--brand);color:var(--on-brand);
   padding:0 .08em .01em .06em;margin-right:.03em;
   box-decoration-break:clone;-webkit-box-decoration-break:clone;
   box-shadow:0 0 40px rgba(var(--glow),.34),0 0 110px rgba(var(--glow),.16)}
-.lede{font-size:clamp(1.05rem,1.55vw,1.3rem);color:var(--muted);max-width:44ch;
+.lede{font-size:clamp(1.08rem,1.5vw,1.3rem);color:var(--ink2);max-width:46ch;
   margin-top:clamp(28px,3.4vw,44px);line-height:1.5}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(32px,4.4vw,52px)}
 .spec{margin-top:20px;color:var(--faint)}
@@ -157,13 +162,13 @@ section.band{border-bottom:1px solid var(--rule2)}
 .sechead{max-width:62ch}
 .sechead .mono{color:var(--brand);display:block;margin-bottom:18px}
 h2{font-size:clamp(1.8rem,4.4vw,3rem);font-weight:600;letter-spacing:-.045em;line-height:1.02}
-.sechead p{color:var(--muted);margin-top:18px;max-width:50ch;font-size:15.5px}
+.sechead p{color:var(--muted);margin-top:18px;max-width:52ch;font-size:16px;line-height:1.55}
 
 /* ───── the difference: a statement band ───── */
 .lead{padding-block:clamp(88px,12vw,170px) clamp(64px,8vw,110px)}
 .lead .sechead{max-width:none}
 .lead h2{font-size:clamp(2.2rem,5.4vw,4.4rem);line-height:1;letter-spacing:-.05em;max-width:17ch}
-.lead .sechead p{font-size:clamp(1rem,1.3vw,1.15rem);max-width:52ch;margin-top:24px}
+.lead .sechead p{font-size:clamp(1.05rem,1.3vw,1.18rem);max-width:52ch;margin-top:24px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   border-top:1px solid var(--rule);margin-top:clamp(52px,6.5vw,88px)}
 .col{position:relative;z-index:0;padding:32px 28px 36px;border-right:1px solid var(--rule);
@@ -175,7 +180,7 @@ h2{font-size:clamp(1.8rem,4.4vw,3rem);font-weight:600;letter-spacing:-.045em;lin
 .col::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--surface);
   opacity:0;transition:opacity .2s var(--snap)}
 .col h3{font-size:18px;font-weight:600;letter-spacing:-.025em;margin-bottom:10px}
-.col p{color:var(--muted);font-size:14.5px;line-height:1.6}
+.col p{color:var(--muted);font-size:15px;line-height:1.6}
 @media (hover:hover){
   .col:hover{transform:translateY(-6px)}
   .col:hover::before{transform:scaleX(1)}
@@ -193,7 +198,7 @@ h2{font-size:clamp(1.8rem,4.4vw,3rem);font-weight:600;letter-spacing:-.045em;lin
 .tight .frame{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
   gap:clamp(28px,5vw,72px);align-items:end}
 .tight h2{font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.04em}
-.tight .sechead p{font-size:14.5px;margin-top:14px}
+.tight .sechead p{font-size:15px;margin-top:14px}
 @media (max-width:960px){.tight .frame{grid-template-columns:minmax(0,1fr)}}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
@@ -216,7 +221,7 @@ h2{font-size:clamp(1.8rem,4.4vw,3rem);font-weight:600;letter-spacing:-.045em;lin
   margin-inline:-22px;padding:4px 22px}
 .scroll svg{display:block;width:100%;max-width:920px;min-width:560px;height:auto;color:var(--ink);overflow:visible}
 figcaption{margin-top:26px;display:grid;gap:10px;max-width:64ch}
-figcaption p{font-size:14.5px;color:var(--muted)}
+figcaption p{font-size:15px;color:var(--muted)}
 figcaption .mono{color:var(--faint)}
 
 .d-zone{fill:currentColor;fill-opacity:.032}
@@ -270,7 +275,7 @@ ul.neg li::before{content:"";position:absolute;inset:0 -16px;z-index:-1;backgrou
   opacity:0;transition:opacity .16s var(--snap)}
 ul.neg li s{text-decoration:none;color:var(--faint);font-family:var(--mono);font-size:11px;letter-spacing:.08em}
 ul.neg li b{font-size:17px;font-weight:600;letter-spacing:-.025em}
-ul.neg li span{grid-column:2;color:var(--muted);font-size:14.5px}
+ul.neg li span{grid-column:2;color:var(--muted);font-size:15px;line-height:1.55}
 @media (hover:hover){
   ul.neg li:hover::before{opacity:1}
   ul.neg li:hover s{color:var(--brand)}
@@ -280,7 +285,7 @@ ul.neg li span{grid-column:2;color:var(--muted);font-size:14.5px}
 .close{padding-block:clamp(112px,16vw,220px) clamp(96px,13vw,180px)}
 .close .kick{color:var(--brand);display:block;margin-bottom:22px}
 .close h2{font-size:clamp(2.3rem,5.2vw,4.6rem);letter-spacing:-.05em;line-height:.98;max-width:13ch}
-.close p{color:var(--muted);margin-top:26px;max-width:46ch;font-size:clamp(1rem,1.3vw,1.15rem)}
+.close p{color:var(--muted);margin-top:26px;max-width:48ch;font-size:clamp(1.05rem,1.3vw,1.18rem);line-height:1.55}
 .actions{display:flex;flex-wrap:wrap;max-width:580px;margin-top:42px}
 .actions .fill{flex:1 1 240px;border:1px solid var(--rule);border-right:0;padding:0 18px;
   display:flex;align-items:center;font-size:14.5px;color:var(--faint);min-width:0;min-height:54px}
@@ -306,7 +311,7 @@ footer h4{margin:0 0 14px;color:var(--faint)}
 footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 footer ul a{color:var(--muted);font-size:13.5px}
 @media (hover:hover){footer ul a:hover{color:var(--brand)}}
-footer .about p{color:var(--faint);font-size:13px;margin-top:12px;max-width:34ch}
+footer .about p{color:var(--faint);font-size:13.5px;margin-top:12px;max-width:34ch}
 .legal{border-top:1px solid var(--rule2)}
 .legal .frame{display:flex;gap:16px;flex-wrap:wrap;padding-block:16px;color:var(--faint)}
 .legal .sp{margin-left:auto}
